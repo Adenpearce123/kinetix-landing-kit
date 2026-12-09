@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kinetix UI Kit — Clean Micro-SaaS & Portfolio Landing Page Kit (18 Modular Blocks)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            accent: {
+              DEFAULT: 'var(--accent)',
+              hover: 'var(--accent-hover)',
+              soft: 'var(--accent-soft)',
+              text: 'var(--accent-text)',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: rgba(79, 70, 229, 0.1);
+      --accent-text: #4f46e5;
+    }
+    html.dark {
+      --accent-soft: rgba(99, 102, 241, 0.16);
+      --accent-text: #818cf8;
+    }
+    [data-theme="zinc"] {
+      --accent: #18181b;
+      --accent-hover: #27272a;
+      --accent-soft: rgba(24, 24, 27, 0.08);
+      --accent-text: #18181b;
+    }
+    html.dark[data-theme="zinc"] {
+      --accent: #fafafa;
+      --accent-hover: #e4e4e7;
+      --accent-soft: rgba(250, 250, 250, 0.12);
+      --accent-text: #fafafa;
+    }
+    [data-theme="emerald"] {
+      --accent: #059669;
+      --accent-hover: #047857;
+      --accent-soft: rgba(5, 150, 105, 0.1);
+      --accent-text: #059669;
+    }
+    html.dark[data-theme="emerald"] {
+      --accent-soft: rgba(16, 185, 129, 0.16);
+      --accent-text: #34d399;
+    }
+    .kit-section {
+      position: relative;
+    }
+    .kit-copy-btn {
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .kit-section:hover .kit-copy-btn {
+      opacity: 1;
+    }
+  </style>
+  <script>
+    // Init dark mode before paint to avoid FOUC
+    (function () {
+      const saved = localStorage.getItem('kinetix-mode');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      }
+      const savedTheme = localStorage.getItem('kinetix-accent') || 'indigo';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+</head>
+<body class="bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 antialiased selection:bg-accent/20 selection:text-accent-text transition-colors duration-200">
+
+  <!-- =====================================================================
+       01. FLOATING GLASS NAVBAR
+       ===================================================================== -->
+  <header id="sec-01" data-section-name="01. Floating Glass Navbar" class="kit-section sticky top-0 z-40 border-b border-zinc-200/70 dark:border-zinc-800/80 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 font-display font-bold text-lg tracking-tight">
+        <span class="w-8 h-8 rounded-lg bg-accent text-white dark:text-zinc-950 flex items-center justify-center text-sm font-mono shadow-sm">
+          K
+        </span>
+        <span>Kinetix<span class="text-accent-text">.kit</span></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-600 dark:text-zinc-400">
+        <a href="#sec-07" class="hover:text-zinc-900 dark:hover:text-white transition">Fitur</a>
+        <a href="#sec-10" class="hover:text-zinc-900 dark:hover:text-white transition">Portfolio</a>
+        <a href="#sec-13" class="hover:text-zinc-900 dark:hover:text-white transition">Harga</a>
+        <a href="#sec-15" class="hover:text-zinc-900 dark:hover:text-white transition">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button onclick="toggleDarkMode()" aria-label="Toggle Light/Dark Mode" class="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+        <a href="#sec-13" class="hidden sm:inline-flex items-center px-4 py-2 rounded-lg bg-accent hover:bg-accent-hover text-white dark:text-zinc-950 text-sm font-semibold transition shadow-sm">
+          Dapatkan Kit
+        </a>
+        <button onclick="toggleMobileMenu()" aria-label="Buka Menu" class="md:hidden p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-4 py-4 space-y-3 text-sm font-medium">
+      <a href="#sec-07" onclick="toggleMobileMenu()" class="block py-1.5 text-zinc-700 dark:text-zinc-300">Fitur</a>
+      <a href="#sec-10" onclick="toggleMobileMenu()" class="block py-1.5 text-zinc-700 dark:text-zinc-300">Portfolio</a>
+      <a href="#sec-13" onclick="toggleMobileMenu()" class="block py-1.5 text-zinc-700 dark:text-zinc-300">Harga</a>
+      <a href="#sec-15" onclick="toggleMobileMenu()" class="block py-1.5 text-zinc-700 dark:text-zinc-300">FAQ</a>
+      <a href="#sec-13" onclick="toggleMobileMenu()" class="block text-center py-2.5 rounded-lg bg-accent text-white dark:text-zinc-950 font-semibold">Dapatkan Kit</a>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       02. HERO MICRO-SAAS (PRODUCT-FIRST)
+       ===================================================================== -->
+  <section id="sec-02" data-section-name="02. Hero Micro-SaaS" class="kit-section relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28 border-b border-zinc-200/60 dark:border-zinc-800/60">
+    <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--accent-soft),transparent_65%)]"></div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-soft text-accent-text text-xs font-semibold mb-6 border border-accent/20">
+        <span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
+        v2.0 Rilis — 18 Blok Modular Light & Dark Mode
+      </div>
+
+      <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-zinc-900 dark:text-white max-w-4xl mx-auto leading-[1.12]">
+        Luncurkan Micro-SaaS &amp; Portfolio Lebih Cepat Tanpa Coding dari Nol
+      </h1>
+      <p class="mt-5 text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto leading-relaxed">
+        Kit landing page bersih berbasis Tailwind CSS dengan 18 section siap pakai. Tinggal copy-paste, ganti warna brand dalam 10 detik, dan siap jualan.
+      </p>
+
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <a href="#sec-13" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-accent hover:bg-accent-hover text-white dark:text-zinc-950 font-semibold text-sm shadow-lg shadow-accent/20 transition">
+          Mulai Bangun Sekarang
+        </a>
+        <a href="#sec-07" class="w-full sm:w-auto px-6 py-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800/70 text-zinc-800 dark:text-zinc-200 font-semibold text-sm transition">
+          Eksplor 18 Blok →
+        </a>
+      </div>
+
+      <!-- Mini Dashboard Mockup -->
+      <div class="mt-14 max-w-4xl mx-auto rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/80 p-2 sm:p-3 shadow-2xl shadow-zinc-950/5 dark:shadow-black/40">
+        <div class="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 sm:p-6 text-left">
+          <div class="flex items-center justify-between pb-4 border-b border-zinc-100 dark:border-zinc-800/80">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-rose-400"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+              <span class="ml-3 text-xs font-mono text-zinc-400">app.kinetix.id/overview</span>
+            </div>
+            <span class="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">+28.4% MRR</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-5">
+            <div class="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800">
+              <p class="text-xs text-zinc-500 dark:text-zinc-400">Total Revenue</p>
+              <p class="mt-1 font-display text-2xl font-bold">Rp 42.8jt</p>
+            </div>
+            <div class="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800">
+              <p class="text-xs text-zinc-500 dark:text-zinc-400">Active Subscribers</p>
+              <p class="mt-1 font-display text-2xl font-bold">1,284</p>
+            </div>
+            <div class="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800">
+              <p class="text-xs text-zinc-500 dark:text-zinc-400">Conversion Rate</p>
+              <p class="mt-1 font-display text-2xl font-bold text-accent-text">6.42%</p>
+            </div>
+          </div>
+          <div class="mt-5 h-28 flex items-end gap-2 pt-4">
+            <div class="flex-1 bg-accent/20 rounded-t-md h-10"></div>
+            <div class="flex-1 bg-accent/30 rounded-t-md h-14"></div>
+            <div class="flex-1 bg-accent/40 rounded-t-md h-12"></div>
+            <div class="flex-1 bg-accent/50 rounded-t-md h-16"></div>
+            <div class="flex-1 bg-accent/60 rounded-t-md h-20"></div>
+            <div class="flex-1 bg-accent/75 rounded-t-md h-24"></div>
+            <div class="flex-1 bg-accent rounded-t-md h-28"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       03. HERO PERSONAL PORTFOLIO (CREATOR-FIRST)
+       ===================================================================== -->
+  <section id="sec-03" data-section-name="03. Hero Personal Portfolio" class="kit-section py-20 border-b border-zinc-200/60 dark:border-zinc-800/60">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center gap-8 md:gap-12">
+      <div class="w-28 h-28 sm:w-32 sm:h-32 shrink-0 rounded-2xl bg-gradient-to-br from-accent to-zinc-800 dark:to-zinc-700 p-1 shadow-lg">
+        <div class="w-full h-full rounded-xl bg-zinc-100 dark:bg-zinc-900 flex items-center justify-center font-display text-3xl font-bold text-accent-text">
+          AR
+        </div>
+      </div>
+      <div class="text-center md:text-left">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-xs font-medium mb-3">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+          Available for Q1 Freelance &amp; SaaS MVP
+        </div>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">
+          Halo, saya Arya — Product Designer &amp; Indie Maker.
+        </h2>
+        <p class="mt-2.5 text-zinc-600 dark:text-zinc-400 text-sm sm:text-base max-w-xl">
+          Saya membantu founder mengubah ide mentah menjadi produk digital yang bersih, cepat, dan siap menghasilkan revenue.
+        </p>
+        <div class="mt-5 flex flex-wrap items-center justify-center md:justify-start gap-3">
+          <a href="#sec-10" class="px-4 py-2 rounded-lg bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 text-sm font-semibold hover:opacity-90 transition">
+            Lihat Karya
+          </a>
+          <a href="#sec-16" class="px-4 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-sm font-medium hover:bg-zinc-50 dark:hover:bg-zinc-900 transition">
+            Hubungi Saya
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       04. LOGO CLOUD / TECH STACK
+       ===================================================================== -->
+  <section id="sec-04" data-section-name="04. Logo Cloud" class="kit-section py-12 bg-zinc-50/70 dark:bg-zinc-900/40 border-b border-zinc-200/60 dark:border-zinc-800/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
+      <p class="text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-6">
+        Dibangun dengan standar industri &amp; dipercaya kreator di
+      </p>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-6 items-center opacity-75">
+        <div class="font-display font-bold text-lg tracking-tight text-zinc-700 dark:text-zinc-300">Mayar.id</div>
+        <div class="font-display font-bold text-lg tracking-tight text-zinc-700 dark:text-zinc-300">Vercel</div>
+        <div class="font-display font-bold text-lg tracking-tight text-zinc-700 dark:text-zinc-300">Linear</div>
+        <div class="font-display font-bold text-lg tracking-tight text-zinc-700 dark:text-zinc-300">Supabase</div>
+        <div class="font-display font-bold text-lg tracking-tight text-zinc-700 dark:text-zinc-300">Figma</div>
+        <div class="font-display font-bold text-lg tracking-tight text-zinc-700 dark:text-zinc-300">Raycast</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       05. METRICS / IMPACT STRIP
+       ===================================================================== -->
+  <section id="sec-05" data-section-name="05. Metrics Strip" class="kit-section py-16 border-b border-zinc-200/60 dark:border-zinc-800/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+        <div class="p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50">
+          <div class="font-display text-3xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white">18</div>
+          <div class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">Blok Section Modular</div>
+        </div>
+        <div class="p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50">
+          <div class="font-display text-3xl sm:text-4xl font-extrabold text-accent-text">20+ jam</div>
+          <div class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">Waktu Desain Dihemat</div>
+        </div>
+        <div class="p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50">
+          <div class="font-display text-3xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white">100%</div>
+          <div class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">Light &amp; Dark Ready</div>
+        </div>
+        <div class="p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50">
+          <div class="font-display text-3xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white">4.9/5</div>
+          <div class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">Rating Pembeli Awal</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       06. TESTIMONIAL GRID
+       ===================================================================== -->
+  <section id="sec-06" data-section-name="06. Testimonial Grid" class="kit-section py-20 bg-zinc-50/50 dark:bg-zinc-900/20 border-b border-zinc-200/60 dark:border-zinc-800/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="font-display text-3xl font-bold tracking-tight">Dipakai oleh Maker &amp; Freelancer</h2>
+        <p class="mt-2 text-zinc-600 dark:text-zinc-400 text-sm sm:text-base">Cerita singkat dari mereka yang sudah merilis landing page dalam hitungan jam.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex flex-col justify-between">
+          <p class="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+            "Biasanya bikin landing page klien makan 3 hari. Pakai Kinetix, 2 jam sudah beres tinggal ganti copy dan deploy ke Vercel."
+          </p>
+          <div class="mt-6 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-accent-soft text-accent-text flex items-center justify-center text-xs font-bold">DR</div>
+            <div>
+              <div class="text-sm font-semibold">Dimas Ramadhan</div>
+              <div class="text-xs text-zinc-500">Freelance Web Developer</div>
+            </div>
+          </div>
+        </div>
+        <div class="p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex flex-col justify-between">
+          <p class="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+            "Dark mode-nya rapi banget, kontrasnya pas dan nggak bikin sakit mata. Bento grid-nya langsung naikin konversi produk Mayar saya."
+          </p>
+          <div class="mt-6 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xs font-bold">NP</div>
+            <div>
+              <div class="text-sm font-semibold">Nadia Putri</div>
+              <div class="text-xs text-zinc-500">Creator @ NotionID</div>
+            </div>
+          </div>
+        </div>
+        <div class="p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex flex-col justify-between">
+          <p class="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+            "Struktur HTML-nya bersih, gampang dipindah ke Next.js atau Astro. Worth every rupiah buat investasi proyek agensi."
+          </p>
+          <div class="mt-6 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xs font-bold">BK</div>
+            <div>
+              <div class="text-sm font-semibold">Bima Kusuma</div>
+              <div class="text-xs text-zinc-500">Founder @ StudioKecil</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       07. BENTO FEATURE GRID
+       ===================================================================== -->
+  <section id="sec-07" data-section-name="07. Bento Feature Grid" class="kit-section py-20 border-b border-zinc-200/60 dark:border-zinc-800/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-12">
+        <span class="text-xs font-semibold uppercase tracking-wider text-accent-text">Bento Feature Grid</span>
+        <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight">Semua yang Kamu Butuhkan, Tersusun Modular</h2>
+        <p class="mt-3 text-zinc-600 dark:text-zinc-400">Setiap blok dirancang independen supaya mudah disusun ulang sesuai kebutuhan produk.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Wide Card 1 -->
+        <div class="md:col-span-2 p-7 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/60 flex flex-col justify-between">
+          <div>
+            <span class="inline-flex p-2.5 rounded-xl bg-accent-soft text-accent-text mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+            </span>
+            <h3 class="font-display text-xl font-bold">Dual-Theme Engine (Light &amp; Dark)</h3>
+            <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400 max-w-lg">
+              Bukan sekadar membalik warna hitam-putih. Setiap border, bayangan, dan aksen dikalibrasi agar tetap tajam di kedua mode.
+            </p>
+          </div>
+          <div class="mt-6 flex items-center gap-2 text-xs font-mono text-zinc-500">
+            <span class="px-2.5 py-1 rounded bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">dark:bg-zinc-950</span>
+            <span class="px-2.5 py-1 rounded bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">--accent: #4f46e5</span>
+          </div>
+        </div>
+
+        <!-- Square Card 2 -->
+        <div class="p-7 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60">
+          <span class="inline-flex p-2.5 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </span>
+          <h3 class="font-display text-xl font-bold">Zero-Build Ready</h3>
+          <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+            Buka langsung di browser atau integrasikan ke React, Next.js, Vue, hingga Astro tanpa hambatan.
+          </p>
+        </div>
+
+        <!-- Square Card 3 -->
+        <div class="p-7 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60">
+          <span class="inline-flex p-2.5 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          </span>
+          <h3 class="font-display text-xl font-bold">100% Mobile-First</h3>
+          <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+            Tampilan rapi di layar 360px hingga monitor ultrawide 4K dengan grid responsif otomatis.
+          </p>
+        </div>
+
+        <!-- Wide Card 4 -->
+        <div class="md:col-span-2 p-7 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/60 flex flex-col justify-between">
+          <div>
+            <span class="inline-flex p-2.5 rounded-xl bg-accent-soft text-accent-text mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            </span>
+            <h3 class="font-display text-xl font-bold">Copy-Paste Per Section</h3>
+            <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400 max-w-lg">
+              Arahkan kursor ke blok mana saja di preview ini, lalu klik tombol "Copy HTML" di pojok kanan atas blok untuk langsung mengambil kodenya.
+            </p>
+          </div>
+          <div class="mt-5 text-xs font-medium text-accent-text">Coba arahkan kursor ke section ini →</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       08. INTERACTIVE FEATURE TABS
+       ===================================================================== -->
+  <section id="sec-08" data-section-name="08. Interactive Feature Tabs" class="kit-section py-20 bg-zinc-50/50 dark:bg-zinc-900/20 border-b border-zinc-200/60 dark:border-zinc-800/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <h2 class="font-display text-3xl font-bold tracking-tight">Workflow Interaktif</h2>
+        <p class="mt-2 text-sm sm:text-base text-zinc-600 dark:text-zinc-400">Klik tab di bawah untuk melihat bagaimana setiap fitur bekerja.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5 space-y-3" id="feature-tabs">
+          <button onclick="switchTab(0)" class="tab-btn w-full text-left p-5 rounded-2xl border border-accent bg-white dark:bg-zinc-900 shadow-sm transition">
+            <div class="font-display font-bold text-base">01. Real-time Analytics</div>
+            <p class="mt-1 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">Pantau trafik, konversi checkout, dan retensi pengguna dalam satu layar.</p>
+          </button>
+          <button onclick="switchTab(1)" class="tab-btn w-full text-left p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 hover:bg-white dark:hover:bg-zinc-900 transition">
+            <div class="font-display font-bold text-base">02. Automated Delivery</div>
+            <p class="mt-1 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">Kirim akses produk digital otomatis setelah pembayaran terkonfirmasi.</p>
+          </button>
+          <button onclick="switchTab(2)" class="tab-btn w-full text-left p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 hover:bg-white dark:hover:bg-zinc-900 transition">
+            <div class="font-display font-bold text-base">03. Custom Domain &amp; Branding</div>
+            <p class="mt-1 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">Gunakan domain sendiri dan sesuaikan palet warna dalam hitungan detik.</p>
+          </button>
+        </div>
+
+        <div class="lg:col-span-7 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-6 sm:p-8 min-h-[260px] flex flex-col justify-center">
+          <div id="tab-panel-0" class="tab-panel space-y-4">
+            <span class="text-xs font-mono px-2.5 py-1 rounded bg-accent-soft text-accent-text">ANALYTICS ENGINE</span>
+            <h3 class="font-display text-2xl font-bold">Pantau Pertumbuhan Tanpa Setup Rumit</h3>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Metrik utama seperti CTR tombol CTA, durasi baca, dan funnel checkout sudah terstruktur rapi agar kamu bisa ambil keputusan berbasis data.
+            </p>
+          </div>
+          <div id="tab-panel-1" class="tab-panel hidden space-y-4">
+            <span class="text-xs font-mono px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">AUTO FULFILLMENT</span>
+            <h3 class="font-display text-2xl font-bold">Terhubung Langsung ke Checkout Mayar.id</h3>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Cukup tempelkan link checkout Mayar pada tombol pricing. Pembeli bayar via QRIS/VA, file kit langsung terkirim otomatis.
+            </p>
+          </div>
+          <div id="tab-panel-2" class="tab-panel hidden space-y-4">
+            <span class="text-xs font-mono px-2.5 py-1 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400">BRANDING SYSTEM</span>
+            <h3 class="font-display text-2xl font-bold">Satu Variabel CSS untuk Seluruh Halaman</h3>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Ubah nilai <code class="px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 font-mono text-xs">--accent</code> sekali saja, dan seluruh tombol, badge, serta highlight akan menyesuaikan secara konsisten.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       09. BEFORE VS. AFTER (PROBLEM-SOLUTION SPLIT)
+       ===================================================================== -->
+  <section id="sec-09" data-section-name="09. Before vs After" class="kit-section py-20 border-b border-zinc-200/60 dark:border-zinc-800/60">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-12">
+        <h2 class="font-display text-3xl font-bold tracking-tight">Kenapa Tidak Mulai dari Nol?</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-7 rounded-2xl border border-rose-200/80 dark:border-rose-900/50 bg-rose-50/40 dark:bg-rose-950/10">
+          <div class="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 mb-4">Cara Lama (Manual)</div>
+          <ul class="space-y-3 text-sm text-zinc-700 dark:text-zinc-300">
+            <li class="flex items-start gap-2.5"><span class="text-rose-500 font-bold">✕</span> Habis 2–3 hari hanya untuk merapikan grid responsif</li>
+            <li class="flex items-start gap-2.5"><span class="text-rose-500 font-bold">✕</span> Dark mode berantakan &amp; kontras teks susah dibaca</li>
+            <li class="flex items-start gap-2.5"><span class="text-rose-500 font-bold">✕</span> Bingung menentukan urutan section yang menjual</li>
+          </ul>
+        </div>
+        <div class="p-7 rounded-2xl border border-emerald-200/80 dark:border-emerald-900/50 bg-emerald-50/40 dark:bg-emerald-950/10">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-4">Dengan Kinetix Kit</div>
+          <ul class="space-y-3 text-sm text-zinc-700 dark:text-zinc-300">
+            <li class="flex items-start gap-2.5"><span class="text-emerald-500 font-bold">✓</span> 18 blok siap pakai, langsung rilis dalam 30 menit</li>
+            <li class="flex items-start gap-2.5"><span class="text-emerald-500 font-bold">✓</span> Light &amp; Dark mode terkalibrasi sejak baris pertama</li>
+            <li class="flex items-start gap-2.5"><span class="text-emerald-500 font-bold">✓</span> Struktur terbukti untuk konversi SaaS &amp; portofolio</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       10. PORTFOLIO CASE STUDY GRID
+       ===================================================================== -->
+  <section id="sec-10" data-section-name="10. Portfolio Case Study" class="kit-section py-20 bg-zinc-50/50 dark:bg-zinc-900/20 border-b border-zinc-200/60 dark:border-zinc-800/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-accent-text">Selected Works</span>
+          <h2 class="mt-1 font-display text-3xl font-bold tracking-tight">Studi Kasus Pilihan</h2>
+        </div>
+        <a href="#sec-16" class="text-sm font-semibold text-accent-text hover:underline">Lihat semua proyek →</a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="group rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden hover:shadow-lg transition">
+          <div class="aspect-video bg-gradient-to-br from-indigo-500/20 via-purple-500/10 to-zinc-100 dark:to-zinc-800 p-5 flex items-end">
+            <span class="px-2.5 py-1 rounded-md bg-white/90 dark:bg-zinc-950/90 text-xs font-mono font-medium">SaaS Dashboard</span>
+          </div>
+          <div class="p-6">
+            <h3 class="font-display font-bold text-lg group-hover:text-accent-text transition">KasirFlow — POS Cloud</h3>
+            <p class="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400">Redesign landing page &amp; onboarding yang menaikkan signup sebesar 38%.</p>
+          </div>
+        </article>
+
+        <article class="group rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden hover:shadow-lg transition">
+          <div class="aspect-video bg-gradient-to-br from-emerald-500/20 via-teal-500/10 to-zinc-100 dark:to-zinc-800 p-5 flex items-end">
+            <span class="px-2.5 py-1 rounded-md bg-white/90 dark:bg-zinc-950/90 text-xs font-mono font-medium">AI Tool</span>
+          </div>
+          <div class="p-6">
+            <h3 class="font-display font-bold text-lg group-hover:text-accent-text transition">RingkasAI — Meeting Notes</h3>
+            <p class="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400">MVP web app untuk merangkum rekaman rapat bahasa Indonesia otomatis.</p>
+          </div>
+        </article>
+
+        <article class="group rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden hover:shadow-lg transition">
+          <div class="aspect-video bg-gradient-to-br from-amber-500/20 via-orange-500/10 to-zinc-100 dark:to-zinc-800 p-5 flex items-end">
+            <span class="px-2.5 py-1 rounded-md bg-white/90 dark:bg-zinc-950/90 text-xs font-mono font-medium">Creator Store</span>
+          </div>
+          <div class="p-6">
+            <h3 class="font-display font-bold text-lg group-hover:text-accent-text transition">ArsipDesain — UI Library</h3>
+            <p class="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400">Etalase produk digital dengan integrasi pembayaran lokal instan.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       11. HOW IT WORKS (3-STEP TIMELINE)
+       ===================================================================== -->
+  <section id="sec-11" data-section-name="11. How It Works" class="kit-section py-20 border-b border-zinc-200/60 dark:border-zinc-800/60">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-12">
+        <h2 class="font-display text-3xl font-bold tracking-tight">3 Langkah dari Download ke Live</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="relative p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800">
+          <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-accent-soft text-accent-text">STEP 01</span>
+          <h3 class="mt-4 font-display font-bold text-lg">Pilih &amp; Copy Blok</h3>
+          <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">Ambil section yang kamu butuhkan dari 18 blok modular yang tersedia.</p>
+        </div>
+        <div class="relative p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800">
+          <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-accent-soft text-accent-text">STEP 02</span>
+          <h3 class="mt-4 font-display font-bold text-lg">Sesuaikan Teks &amp; Warna</h3>
+          <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">Ganti headline, gambar, dan warna aksen agar sesuai identitas brand-mu.</p>
+        </div>
+        <div class="relative p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800">
+          <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-accent-soft text-accent-text">STEP 03</span>
+          <h3 class="mt-4 font-display font-bold text-lg">Deploy &amp; Terima Pembayaran</h3>
+          <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">Upload ke Netlify/Vercel dan hubungkan tombol CTA ke link Mayar.id.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       12. INTEGRATIONS / ECOSYSTEM GRID
+       ===================================================================== -->
+  <section id="sec-12" data-section-name="12. Integrations Grid" class="kit-section py-16 bg-zinc-50/50 dark:bg-zinc-900/20 border-b border-zinc-200/60 dark:border-zinc-800/60">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+      <h2 class="font-display text-2xl font-bold tracking-tight">Siap Dipadukan dengan Stack Favoritmu</h2>
+      <div class="mt-8 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
+        <div class="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-sm font-semibold">HTML5</div>
+        <div class="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-sm font-semibold">Tailwind CSS</div>
+        <div class="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-sm font-semibold">Next.js</div>
+        <div class="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-sm font-semibold">Astro</div>
+        <div class="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-sm font-semibold">Mayar.id</div>
+        <div class="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-sm font-semibold">Vercel</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       13. PRICING TABLE (WITH BILLING TOGGLE)
+       ===================================================================== -->
+  <section id="sec-13" data-section-name="13. Pricing Table" class="kit-section py-20 border-b border-zinc-200/60 dark:border-zinc-800/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">Investasi Sekali, Pakai Selamanya</h2>
+        <p class="mt-3 text-zinc-600 dark:text-zinc-400">Pilih lisensi yang sesuai dengan kebutuhan proyekmu saat ini.</p>
+
+        <!-- Toggle Bulanan / Tahunan (atau Promo Launch) -->
+        <div class="mt-6 inline-flex items-center gap-3 p-1 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900">
+          <button id="bill-one" onclick="setBilling('once')" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-zinc-800 shadow-sm transition">Sekali Bayar (Lifetime)</button>
+          <button id="bill-bundle" onclick="setBilling('bundle')" class="px-4 py-1.5 rounded-lg text-xs font-semibold text-zinc-600 dark:text-zinc-400 transition">Bundel + Copywriting (-20%)</button>
+        </div>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        <!-- Tier 1 -->
+        <div class="p-7 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 flex flex-col justify-between">
+          <div>
+            <h3 class="font-display font-bold text-lg">Personal License</h3>
+            <p class="mt-1 text-xs text-zinc-500">Untuk portofolio &amp; 1 proyek pribadi.</p>
+            <div class="mt-5 font-display text-3xl font-extrabold" data-price-once="Rp 99.000" data-price-bundle="Rp 79.000">Rp 99.000</div>
+            <ul class="mt-6 space-y-2.5 text-sm text-zinc-600 dark:text-zinc-300">
+              <li>✓ 18 Blok Section (Light &amp; Dark)</li>
+              <li>✓ 3 Preset Warna Aksen</li>
+              <li>✓ Update Gratis Selamanya</li>
+              <li class="text-zinc-400">✕ Proyek Klien / Komersial</li>
+            </ul>
+          </div>
+          <a href="#" class="mt-8 block text-center py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 font-semibold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition">
+            Beli Personal
+          </a>
+        </div>
+
+        <!-- Tier 2 (Popular) -->
+        <div class="p-7 rounded-2xl border-2 border-accent bg-white dark:bg-zinc-900 shadow-xl shadow-accent/10 flex flex-col justify-between relative">
+          <span class="absolute -top-3 right-6 px-3 py-0.5 rounded-full bg-accent text-white dark:text-zinc-950 text-xs font-bold">Paling Populer</span>
+          <div>
+            <h3 class="font-display font-bold text-lg">Pro / Freelancer</h3>
+            <p class="mt-1 text-xs text-zinc-500">Untuk membangun proyek klien tanpa batas.</p>
+            <div class="mt-5 font-display text-3xl font-extrabold text-accent-text" data-price-once="Rp 249.000" data-price-bundle="Rp 199.000">Rp 249.000</div>
+            <ul class="mt-6 space-y-2.5 text-sm text-zinc-600 dark:text-zinc-300">
+              <li>✓ Semua di Personal License</li>
+              <li>✓ Unlimited Proyek Klien</li>
+              <li>✓ Template Sales Copy Mayar.id</li>
+              <li>✓ Prioritas Support via Email</li>
+            </ul>
+          </div>
+          <a href="#" class="mt-8 block text-center py-2.5 rounded-xl bg-accent hover:bg-accent-hover text-white dark:text-zinc-950 font-semibold text-sm transition">
+            Beli Pro License
+          </a>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="p-7 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 flex flex-col justify-between">
+          <div>
+            <h3 class="font-display font-bold text-lg">Agency Team</h3>
+            <p class="mt-1 text-xs text-zinc-500">Untuk tim desain &amp; agensi (hingga 5 seat).</p>
+            <div class="mt-5 font-display text-3xl font-extrabold" data-price-once="Rp 499.000" data-price-bundle="Rp 399.000">Rp 499.000</div>
+            <ul class="mt-6 space-y-2.5 text-sm text-zinc-600 dark:text-zinc-300">
+              <li>✓ Semua di Pro License</li>
+              <li>✓ Lisensi 5 Anggota Tim</li>
+              <li>✓ Boleh untuk Produk SaaS Komersial</li>
+              <li>✓ Sesi Review UI 1-on-1 (30 mnt)</li>
+            </ul>
+          </div>
+          <a href="#" class="mt-8 block text-center py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 font-semibold text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800 transition">
+            Beli Agency
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       14. COMPARISON TABLE
+       ===================================================================== -->
+  <section id="sec-14" data-section-name="14. Comparison Table" class="kit-section py-16 bg-zinc-50/50 dark:bg-zinc-900/20 border-b border-zinc-200/60 dark:border-zinc-800/60">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <h2 class="font-display text-2xl font-bold text-center mb-8">Perbandingan Lisensi</h2>
+      <div class="overflow-x-auto rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-zinc-50 dark:bg-zinc-800/60 text-xs uppercase text-zinc-500">
+            <tr>
+              <th class="px-5 py-3.5">Fitur</th>
+              <th class="px-5 py-3.5">Personal</th>
+              <th class="px-5 py-3.5 text-accent-text">Pro</th>
+              <th class="px-5 py-3.5">Agency</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+            <tr>
+              <td class="px-5 py-3.5 font-medium">18 Blok Light &amp; Dark</td>
+              <td class="px-5 py-3.5">✓</td>
+              <td class="px-5 py-3.5">✓</td>
+              <td class="px-5 py-3.5">✓</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3.5 font-medium">Proyek Klien Komersial</td>
+              <td class="px-5 py-3.5 text-zinc-400">—</td>
+              <td class="px-5 py-3.5">Unlimited</td>
+              <td class="px-5 py-3.5">Unlimited</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3.5 font-medium">Copywriting Template Mayar</td>
+              <td class="px-5 py-3.5 text-zinc-400">—</td>
+              <td class="px-5 py-3.5">✓</td>
+              <td class="px-5 py-3.5">✓</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3.5 font-medium">Akses Anggota Tim</td>
+              <td class="px-5 py-3.5">1 Orang</td>
+              <td class="px-5 py-3.5">1 Orang</td>
+              <td class="px-5 py-3.5">5 Orang</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       15. FAQ ACCORDION
+       ===================================================================== -->
+  <section id="sec-15" data-section-name="15. FAQ Accordion" class="kit-section py-20 border-b border-zinc-200/60 dark:border-zinc-800/60">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <h2 class="font-display text-3xl font-bold text-center mb-10">Pertanyaan Umum (FAQ)</h2>
+      <div class="space-y-3" id="faq-list">
+        <div class="faq-item rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50">
+          <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-sm sm:text-base">
+            <span>Apakah saya perlu mengerti React atau Next.js untuk memakai kit ini?</span>
+            <span class="faq-icon text-xl font-normal text-zinc-400 transition-transform">+</span>
+          </button>
+          <div class="faq-answer hidden px-6 pb-4 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Tidak perlu. File utamanya menggunakan HTML + Tailwind CSS standar yang bisa langsung dibuka di browser, diedit di VS Code, dan di-upload ke hosting mana saja.
+          </div>
+        </div>
+
+        <div class="faq-item rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50">
+          <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-sm sm:text-base">
+            <span>Apakah boleh dipakai untuk membuat website klien?</span>
+            <span class="faq-icon text-xl font-normal text-zinc-400 transition-transform">+</span>
+          </button>
+          <div class="faq-answer hidden px-6 pb-4 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Boleh banget jika kamu memilih paket Pro/Freelancer atau Agency. Kamu bebas memakainya untuk proyek klien tanpa batas.
+          </div>
+        </div>
+
+        <div class="faq-item rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50">
+          <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-sm sm:text-base">
+            <span>Bagaimana cara mengganti warna tema bawaan?</span>
+            <span class="faq-icon text-xl font-normal text-zinc-400 transition-transform">+</span>
+          </button>
+          <div class="faq-answer hidden px-6 pb-4 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Cukup ubah kode warna hex pada variabel <code class="font-mono text-xs">--accent</code> di bagian atas file HTML, maka seluruh tombol dan aksen akan berubah otomatis.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       16. NEWSLETTER / WAITLIST CAPTURE
+       ===================================================================== -->
+  <section id="sec-16" data-section-name="16. Newsletter Capture" class="kit-section py-16 bg-zinc-50/70 dark:bg-zinc-900/30 border-b border-zinc-200/60 dark:border-zinc-800/60">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 text-center">
+      <h2 class="font-display text-2xl font-bold">Dapatkan Update Blok Baru Gratis</h2>
+      <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">Kami merilis 2–3 section baru setiap bulan. Tanpa spam, berhenti langganan kapan saja.</p>
+      <form onsubmit="handleNewsletter(event)" class="mt-6 flex flex-col sm:flex-row gap-2.5 max-w-md mx-auto">
+        <input type="email" required placeholder="nama@emailkamu.com" class="flex-1 px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-sm focus:outline-none focus:ring-2 focus:ring-accent" />
+        <button type="submit" class="px-5 py-2.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 font-semibold text-sm hover:opacity-90 transition">
+          Gabung
+        </button>
+      </form>
+      <p id="newsletter-msg" class="mt-3 text-xs text-emerald-600 dark:text-emerald-400 hidden">Terima kasih! Email kamu sudah masuk daftar update.</p>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       17. FINAL CTA BANNER
+       ===================================================================== -->
+  <section id="sec-17" data-section-name="17. Final CTA Banner" class="kit-section py-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="rounded-3xl bg-zinc-900 dark:bg-zinc-900 border border-zinc-800 text-white p-8 sm:p-12 text-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,var(--accent),transparent_55%)] opacity-35"></div>
+        <div class="relative z-10 max-w-2xl mx-auto">
+          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">Siap Rilis Produkmu Hari Ini?</h2>
+          <p class="mt-3 text-zinc-300 text-sm sm:text-base">Hemat puluhan jam desain dan coding. Dapatkan akses penuh ke 18 blok modular sekarang.</p>
+          <div class="mt-7 flex flex-wrap justify-center gap-3">
+            <a href="#sec-13" class="px-6 py-3 rounded-xl bg-white text-zinc-950 font-semibold text-sm hover:bg-zinc-100 transition">
+              Ambil Akses di Mayar.id
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       18. CLEAN MULTI-COLUMN FOOTER
+       ===================================================================== -->
+  <footer id="sec-18" data-section-name="18. Clean Footer" class="kit-section border-t border-zinc-200 dark:border-zinc-800 py-14 bg-white dark:bg-zinc-950">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-4 gap-10">
+      <div class="md:col-span-1">
+        <div class="font-display font-bold text-lg">Kinetix<span class="text-accent-text">.kit</span></div>
+        <p class="mt-3 text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+          Clean Micro-SaaS &amp; Portfolio Landing Page Kit untuk kreator dan indie hacker Indonesia.
+        </p>
+      </div>
+      <div>
+        <div class="font-semibold text-xs uppercase tracking-wider text-zinc-500 mb-3">Produk</div>
+        <ul class="space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
+          <li><a href="#sec-07" class="hover:text-zinc-900 dark:hover:text-white">18 Blok Section</a></li>
+          <li><a href="#sec-13" class="hover:text-zinc-900 dark:hover:text-white">Harga &amp; Lisensi</a></li>
+          <li><a href="#sec-15" class="hover:text-zinc-900 dark:hover:text-white">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-semibold text-xs uppercase tracking-wider text-zinc-500 mb-3">Sumber Daya</div>
+        <ul class="space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
+          <li><a href="#" class="hover:text-zinc-900 dark:hover:text-white">Dokumentasi</a></li>
+          <li><a href="#" class="hover:text-zinc-900 dark:hover:text-white">Changelog v2.0</a></li>
+          <li><a href="#" class="hover:text-zinc-900 dark:hover:text-white">Mayar.id Store</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-semibold text-xs uppercase tracking-wider text-zinc-500 mb-3">Legal</div>
+        <ul class="space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
+          <li><a href="#" class="hover:text-zinc-900 dark:hover:text-white">Lisensi Penggunaan</a></li>
+          <li><a href="#" class="hover:text-zinc-900 dark:hover:text-white">Kebijakan Privasi</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 mt-10 pt-6 border-t border-zinc-100 dark:border-zinc-900 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 gap-2">
+      <span>© 2026 Kinetix UI Kit. Dibuat untuk ekosistem kreator.</span>
+      <a href="#sec-01" class="hover:text-zinc-900 dark:hover:text-white">Kembali ke atas ↑</a>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       FLOATING KIT CONTROL BAR (UNTUK DEMO & COPY SECTION)
+       ===================================================================== -->
+  <div class="fixed bottom-4 right-4 z-50 flex flex-wrap items-center gap-2 p-2 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md shadow-2xl text-xs">
+    <select id="section-jump" onchange="jumpToSection(this.value)" class="px-2.5 py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 font-medium focus:outline-none max-w-[170px]">
+      <option value="">Lompat ke Blok (18)...</option>
+    </select>
+
+    <div class="flex items-center gap-1 px-1.5 border-l border-zinc-200 dark:border-zinc-800">
+      <button onclick="setAccent('indigo')" title="Indigo SaaS" class="w-4 h-4 rounded-full bg-indigo-600 ring-2 ring-offset-1 ring-transparent hover:ring-indigo-400"></button>
+      <button onclick="setAccent('zinc')" title="Minimalist Zinc" class="w-4 h-4 rounded-full bg-zinc-800 dark:bg-zinc-200 ring-2 ring-offset-1 ring-transparent hover:ring-zinc-400"></button>
+      <button onclick="setAccent('emerald')" title="Emerald Studio" class="w-4 h-4 rounded-full bg-emerald-600 ring-2 ring-offset-1 ring-transparent hover:ring-emerald-400"></button>
+    </div>
+
+    <button onclick="toggleDarkMode()" class="px-2.5 py-1.5 rounded-lg bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 font-semibold">
+      <span class="dark:hidden">🌙 Dark</span>
+      <span class="hidden dark:inline">☀️ Light</span>
+    </button>
+  </div>
+
+  <!-- Toast Copy Notification -->
+  <div id="copy-toast" class="fixed bottom-20 right-4 z-50 hidden px-4 py-2 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 text-xs font-semibold shadow-lg">
+    HTML Section berhasil di-copy!
+  </div>
+
+  <script>
+    // Dark mode toggle
+    function toggleDarkMode() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      localStorage.setItem('kinetix-mode', isDark ? 'dark' : 'light');
+    }
+
+    // Accent switcher
+    function setAccent(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('kinetix-accent', theme);
+    }
+
+    // Mobile menu
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    // Feature tabs
+    function switchTab(index) {
+      document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+        if (i === index) {
+          btn.classList.add('border-accent', 'bg-white', 'dark:bg-zinc-900', 'shadow-sm');
+          btn.classList.remove('border-zinc-200', 'dark:border-zinc-800');
+        } else {
+          btn.classList.remove('border-accent', 'bg-white', 'dark:bg-zinc-900', 'shadow-sm');
+          btn.classList.add('border-zinc-200', 'dark:border-zinc-800');
+        }
+      });
+      document.querySelectorAll('.tab-panel').forEach((panel, i) => {
+        panel.classList.toggle('hidden', i !== index);
+      });
+    }
+
+    // Pricing toggle
+    function setBilling(mode) {
+      const btnOnce = document.getElementById('bill-one');
+      const btnBundle = document.getElementById('bill-bundle');
+      if (mode === 'once') {
+        btnOnce.classList.add('bg-white', 'dark:bg-zinc-800', 'shadow-sm');
+        btnOnce.classList.remove('text-zinc-600', 'dark:text-zinc-400');
+        btnBundle.classList.remove('bg-white', 'dark:bg-zinc-800', 'shadow-sm');
+        btnBundle.classList.add('text-zinc-600', 'dark:text-zinc-400');
+      } else {
+        btnBundle.classList.add('bg-white', 'dark:bg-zinc-800', 'shadow-sm');
+        btnBundle.classList.remove('text-zinc-600', 'dark:text-zinc-400');
+        btnOnce.classList.remove('bg-white', 'dark:bg-zinc-800', 'shadow-sm');
+        btnOnce.classList.add('text-zinc-600', 'dark:text-zinc-400');
+      }
+      document.querySelectorAll('[data-price-once]').forEach(el => {
+        el.textContent = el.getAttribute('data-price-' + mode);
+      });
+    }
+
+    // FAQ accordion
+    function toggleFaq(btn) {
+      const answer = btn.nextElementSibling;
+      const icon = btn.querySelector('.faq-icon');
+      const isHidden = answer.classList.toggle('hidden');
+      icon.textContent = isHidden ? '+' : '×';
+    }
+
+    // Newsletter simulation
+    function handleNewsletter(e) {
+      e.preventDefault();
+      document.getElementById('newsletter-msg').classList.remove('hidden');
+      e.target.reset();
+    }
+
+    // Jump to section & Inject "Copy HTML" button on every modular block
+    function jumpToSection(id) {
+      if (!id) return;
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const select = document.getElementById('section-jump');
+      document.querySelectorAll('.kit-section').forEach(sec => {
+        const id = sec.id;
+        const name = sec.getAttribute('data-section-name') || id;
+        const opt = document.createElement('option');
+        opt.value = id;
+        opt.textContent = name;
+        select.appendChild(opt);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'kit-copy-btn absolute top-3 right-3 z-30 px-2.5 py-1 rounded-lg bg-zinc-900/90 dark:bg-white/90 text-white dark:text-zinc-950 text-[11px] font-mono font-semibold shadow hover:scale-105';
+        btn.textContent = 'Copy HTML (' + name.split('.')[0] + ')';
+        btn.onclick = () => {
+          const clone = sec.cloneNode(true);
+          clone.querySelector('.kit-copy-btn')?.remove();
+          navigator.clipboard.writeText(clone.outerHTML).then(() => {
+            const toast = document.getElementById('copy-toast');
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 2000);
+          });
+        };
+        sec.appendChild(btn);
+      });
+    });
+  </script>
+</body>
+</html>
